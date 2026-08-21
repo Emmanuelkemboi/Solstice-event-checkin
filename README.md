@@ -1,6 +1,7 @@
-# Solstice Events — Asynchronous Event Check-In System
+# Solstice Events  Asynchronous Event Check-In System
 
 A simple event check-in kiosk simulation for **Solstice Events Co.**
+designed by EMMANUEL KEMBOI ...I DID MY BEST THOUGH 
 
 This project demonstrates the architectural pivot from a **synchronous badge-printing system** to an **asynchronous event-driven system** using a message queue and webhook.
 
@@ -326,39 +327,20 @@ CHECKED IN
 
 ---
 
-## Test 4 — Out-of-Order Confirmations
+## Tes 4 — Out-of-Order Confirmations
+The system was tested with three print requests being processed concurrently.
 
-The asynchronous system must also handle printer confirmations that arrive in a different order from the original requests.
+The requests were:
 
-Example:
+A001 — Brian Kiptoo
+A002 — Mercy Wanjiku
+A003 — Kevin Otieno
 
-```text
-Print Requests
+The simulated printer used different processing times, causing confirmations to arrive in a different order.
 
-A001
-A002
-A003
-```
+Each webhook included the attendee ID, allowing the application to update the correct attendee regardless of confirmation order.
 
-The confirmations may arrive as:
-
-```text
-A003
-A001
-A002
-```
-
-Each confirmation is matched to its correct attendee using the attendee ID.
-
-Therefore:
-
-```text
-A001 → CHECKED IN
-A002 → CHECKED IN
-A003 → CHECKED IN
-```
-
-The order of webhook confirmations does not affect the status of the other attendees.
+All three attendees were successfully marked as CHECKED IN.
 
 ---
 

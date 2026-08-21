@@ -3,7 +3,7 @@ import redis
 
 app = Flask(__name__)
 
-# Connect to the Redis-compatible Memurai server
+
 redis_client = redis.Redis(
     host="localhost",
     port=6379,
@@ -46,13 +46,13 @@ def check_in(attendee_id):
         "name": attendee["name"]
     }
 
-    # Send print request to the message queue
+    # Send print request to the mes
     redis_client.rpush("print_queue", str(print_request))
 
     return redirect(url_for("home"))
 
 
-# Webhook endpoint
+
 @app.route("/webhook", methods=["POST"])
 def webhook():
     data = request.get_json()
@@ -62,12 +62,10 @@ def webhook():
 
     attendee = attendees.get(attendee_id)
 
-    # Check whether attendee exists
     if attendee is None:
         return {"message": "Attendee not found"}, 404
 
-    # Only mark as checked in after printer confirmation
-    if status == "completed":
+    if status == "completed" and attendee["status"] == "PENDING":
         attendee["status"] = "CHECKED IN"
 
     return {"message": "Webhook received"}, 200
