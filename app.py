@@ -1,6 +1,8 @@
 from flask import Flask, render_template, redirect, url_for
-
+import fakeredis
 app = Flask(__name__)
+
+redis_client = fakeredis.FakeRedis()
 
 attendees = {
     "A001": {"name": "Brian Kiptoo", "status": "WAITING"},
@@ -11,6 +13,9 @@ attendees = {
 @app.route("/")
 def home():
     return render_template("index.html", attendees=attendees)
+
+
+
 
 @app.route("/check-in/<attendee_id>", methods=["POST"])
 def check_in(attendee_id):
@@ -24,7 +29,18 @@ def check_in(attendee_id):
 
     attendee["status"] = "PENDING"
 
+    print_request = {
+        "attendee_id": attendee_id,
+        "name": attendee["name"]
+    }
+
+    redis_client.rpush("print_queue", str(print_request))
+
     return redirect(url_for("home"))
+
+
+
+
 
 if __name__ == "__main__":
     app.run(debug=True) 
