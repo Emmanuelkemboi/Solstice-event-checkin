@@ -10,7 +10,7 @@ attendees = {
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", attendees=attendees)
 
 if __name__ == "__main__":
     app.run(debug=True) 

@@ -3,12 +3,28 @@
 <head>
     <title>Solstice Event Check-in</title>
 </head>
+
+
 <body>
 
     <h1>Solstice Events Co.</h1>
     <h2>Event Check-in</h2>
 
-    <p>Badge Check-in Kiosk</p>
+    {% for id, attendee in attendees.items() %}
+
+        <div>
+            <h3>{{ attendee.name }}</h3>
+            <p>ID: {{ id }}</p>
+            <p>Status: {{ attendee.status }}</p>
+
+            <button>Scan QR Code</button>
+        </div>
+
+        <hr>
+
+    {% endfor %}
 
 </body>
+
+python app.py
 </html>
